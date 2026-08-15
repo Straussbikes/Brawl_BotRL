@@ -1,0 +1,12 @@
+names:
+- ball
+- enemy
+- gem
+- player
+- power_box
+- power_cube
+- teammate
+nc: 7
+path: ./dataset
+train: images/train
+val: images/val

@@ -1,0 +1,47 @@
+# ====================================================================
+# Git Ignore - Brawl Stars AI Bot
+# ====================================================================
+
+# Ambientes Virtuais (Virtual Environments)
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Byte-compiled / Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Logs e relatórios de execução
+logs/
+*.log
+
+# Dados coletados e datasets locais pesados
+collected_data/
+dataset/
+raw_dataset/
+*.mp4
+*.avi
+*.mkv
+*.webm
+
+# Ficheiros do sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs e Editores
+.idea/
+.vscode/
+*.swp
+*.swo
+.commandcode/
+
+# Pesos de modelo muito grandes (opcional se exceder limites, mas modelos em models/*.pt são mantidos)
+# Caso queira ignorar modelos grandes desfaça o comentário abaixo:
+# models/*.pt
+# !models/.gitkeep

@@ -1,0 +1,129 @@
+# Configuração Global do Brawl Stars Bot
+
+# Configurações da Janela e Captura
+emulator:
+  window_title: "BlueStacks"  # Nome/Título da janela do BlueStacks 5 (ou substring)
+  target_fps: 60
+  width: 1280
+  height: 720
+  show_preview: true          # Exibir HUD com caixa das detecções e estado do bot
+
+monitor:
+  top: 44
+  left: -1765
+  width: 1593
+  height: 886
+
+detector:
+  conf_threshold: 0.5
+  model_path: "brawl_bot\\models\\bestv7.pt"
+  device: "cpu"
+
+controller:
+  click_cooldown: 0.1
+  movement_smoothness: 0.05
+
+debug:
+  enabled: true
+  show_fps: true
+
+# Configurações do Modelo YOLOv8
+model:
+  path: "models/bestv7.pt"
+  conf_threshold: 0.5     # Threshold base para todas as classes
+  iou_threshold: 0.4
+  img_size: 640          # Resolução de inferência (maior = melhor para objetos pequenos como gem/power_box)
+  device: "cpu"
+  # Thresholds específicos por PAPEL (override do conf_threshold base).
+  # A chave é o papel definido no role_map, não o nome da classe do modelo.
+  role_conf_thresholds:
+    ball: 0.2
+    gem: 0.2
+    power_box: 0.2
+    power_cube: 0.25
+
+  # ── Modelo de Deteção do Mapa (segundo modelo interno) ───────────
+  # 5 classes: bush, debris, gas, wall, water
+  map:
+    enabled: true                  # Ativar/desativar deteção do mapa
+    path: "models/bestmapv7.pt"         # Caminho para o modelo de mapa (separado do modelo principal)
+    conf_threshold: 0.60          # Threshold de confiança para elementos do mapa
+    iou_threshold: 0.2
+
+# Mapeamento de Classes do YOLOv8 (7 classes — bestv7.pt)
+# IDs devem corresponder EXATAMENTE à ordem de treino do modelo principal
+classes:
+  0: "ball"
+  1: "enemy"
+  2: "gem"
+  3: "player"
+  4: "power_box"
+  5: "power_cube"
+  6: "teammate"
+
+# Classes ignoradas: o modelo deteta mas o bot descarta (não aparecem no HUD nem nas decisões).
+ignored_classes: []
+
+# Mapeamento de papéis: classe do modelo -> papel no jogo.
+role_map:
+  ball:       "ball"
+  enemy:      "enemy"
+  gem:        "gem"
+  player:     "self"
+  power_box:  "power_box"
+  power_cube: "power_cube"
+  teammate:   "ally"
+
+# Controles do Emulador (Padrão BlueStacks 5)
+controls:
+  move_up: "w"
+  move_down: "s"
+  move_left: "a"
+  move_right: "d"
+  attack: "space"
+  super: "shift"
+  gadget: "f"
+
+# Parâmetros da Tomada de Decisão (Melee / Ranged + Bola + Map Awareness)
+# Todos os valores do motor de decisão estão centralizados AQUI.
+decision:
+  combat_mode: "ranged"        # "melee" ou "ranged" — define proximidade de ataque
+  # ── Melee ──────────────────────────────────────────────────
+  melee_range_px: 160         # Distância máxima (px) para ataque melee
+  melee_pursue_stop_px: 30    # Distância mínima (px) — para de perseguir
+  # ── Ranged ────────────────────────────────────────────────
+  ranged_attack_range_px: 300 # Distância máxima (px) para ataque ranged
+  ranged_keep_distance_px: 250 # Distância mínima a manter do inimigo (não chega mais perto)
+  # ── Brawl Ball ────────────────────────────────────────────────
+  ball_pickup_range_px: 30   # Distância (px) para considerar que o bot "apanhou" a bola
+  ball_defend_y_ratio: 0.80  # Se ball_y > screen_h * ratio → bola está no nosso meio-campo (DEFENDER)
+  ball_shoot_y_ratio: 0.15   # Se ball_y < screen_h * ratio → perto da baliza inimiga (REMATE)
+  ball_goal_x: 0.5           # Posição X normalizada da baliza inimiga (centro = 0.5)
+  # ── Map Awareness (usa dados do modelo de mapa) ───────────────
+  obstacle_avoidance: true       # Evitar debris, gas, wall, water
+  bush_tactics: false               # Usar arbustos como cobertura
+  pathfinding_step: 110           # Tamanho do passo no pathfinding (px)
+  max_avoid_angle: 100.0          # Ângulo máximo de desvio em graus
+  # ── Funcionalidades Táticas ──────────────────────────────────
+  collect_items: true            # Coletar power_cubes e gemas automaticamente
+  attack_power_boxes: true       # Atacar e destruir caixas de poder (power_box)
+  check_wall_los: true           # Detetar paredes na trajetória do ataque e cancelar disparo
+  gas_evasion_enabled: true      # Fuga do gás com Prioridade 1 Absoluta
+  gas_danger_margin_px: 200      # Distância de segurança (px) para começar a fugir do gás
+
+# Coleta de Dados Ativa
+ui_automation:
+  enabled: false
+  auto_play: true
+  auto_play_again: true
+  click_cooldown_sec: 2.5
+  # Coordenadas relativas normalizadas (X, Y) na janela 16:9 do BlueStacks
+  play_button_rel: [0.84, 0.90]        # Botão JOGAR no lobby
+  play_again_button_rel: [0.73, 0.95] # Botão JOGAR DE NOVO no fim da partida
+  proceed_button_rel: [0.84, 0.90]    # Botão CONTINUAR / SAIR
+
+collector:
+  enabled: false
+  save_dir: "brawl_bot/collected_data"
+  save_low_conf_only: true
+  min_conf_save: 0.20

@@ -1,0 +1,13 @@
+# Dependências do Brawl Stars AI Bot
+# Instalar com: pip install -r requirements.txt
+
+ultralytics>=8.4.0          # YOLOv8 object detection framework
+opencv-python>=4.6.0        # Processamento de imagem e exibição HUD
+mss>=9.0.0                  # Captura de tela ultra-rápida (60+ FPS)
+numpy>=1.23.0               # Arrays e cálculos numéricos
+pyyaml>=5.3.1               # Leitura do config.yaml
+keyboard>=0.13.5            # Hotkeys globais (F8, F9)
+PyDirectInput>=1.0.4        # Automação de inputs no emulador (pydirectinput)
+pygetwindow>=0.0.9          # Localizar janela do BlueStacks por título
+torch>=2.0.0                # PyTorch (backend de inferência)
+torchvision>=0.15.0         # Transformações de imagem para torch
